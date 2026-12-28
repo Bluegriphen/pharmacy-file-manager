@@ -1,32 +1,26 @@
 const fs = require("fs");
 const path = require("path");
 
-// Get the absolute path of medicines.json
-const medicineFilePath = path.join(
-    __dirname,
-    "../data/medicines.json"
-);
+const medicinesFilePath = path.join(__dirname, "../data/medicines.json");
 
-// Read all medicines 
-const reafMedicines = async () => {
-    const data = await fs.promises.readFile(
-        medicineFilePath,
-        "utf-8"
-    );
-
-    return JSON.parse(data);
-};
-
-
-//save medicines
-const writeMedicines = async(medicines) =>{
-    await fs.promises.writeFile(
-        medicineFilePath,
-        JSON.stringify(medicines, null,2)
-    );
-};
-
-module.exports = {
-    reafMedicines,
-    writeMedicines,
+async function readMedicines() {
+  try {
+    const data = await fs.promises.readFile(medicinesFilePath, "utf8");
+    const medicines = JSON.parse(data);
+    if (!Array.isArray(medicines)) throw new Error("Medicine data must be a JSON array");
+    return medicines;
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
 }
+
+async function writeMedicines(medicines) {
+  if (!Array.isArray(medicines)) throw new TypeError("Medicines must be an array");
+  await fs.promises.mkdir(path.dirname(medicinesFilePath), { recursive: true });
+  const temporaryPath = `${medicinesFilePath}.${process.pid}.tmp`;
+  await fs.promises.writeFile(temporaryPath, `${JSON.stringify(medicines, null, 2)}\n`, "utf8");
+  await fs.promises.rename(temporaryPath, medicinesFilePath);
+}
+
+module.exports = { readMedicines, writeMedicines };

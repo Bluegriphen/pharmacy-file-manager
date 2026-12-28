@@ -1,10 +1,17 @@
 [
-    {
-        "id": "medicine-1",
-        "name":"Paracetamol",
-        "strength":"500mg",
-        "category":"Pain Relif",
-        "price":25
-
-    }
+  {
+    "id": "medicine-1",
+    "name": "Paracetamol",
+    "strength": "500mg",
+    "category": "Pain Relif",
+    "price": 25
+  },
+  {
+    "id": "01361f07-1a99-4cef-8a2d-83608a8cdc3f",
+    "name": "Paracetamol",
+    "strength": "500mg",
+    "category": "Pain Relief",
+    "price": 25,
+    "createdAt": "2026-12-28T11:03:07.774Z"
+  }
 ]
