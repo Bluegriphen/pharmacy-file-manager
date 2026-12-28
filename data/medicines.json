@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "medicine-1",
+        "name":"Paracetamol",
+        "strength":"500mg",
+        "category":"Pain Relif",
+        "price":25
+
+    }
+]
